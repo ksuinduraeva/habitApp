@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import { MOCK_HABITS } from "../../mocks/const";
-import type { Habit } from "../../types";
+import { MOCK_HABITS } from "../../../mocks/const.ts";
+import type { Habit } from "./types.ts";
 
 type State = {
   items: Habit[];
@@ -21,7 +21,7 @@ const initialState: State = {
   items: persisted ?? (MOCK_HABITS as Habit[]),
 };
 
-const habitsSlice = createSlice({
+const slice = createSlice({
   name: "habits",
   initialState,
   reducers: {
@@ -48,7 +48,7 @@ const habitsSlice = createSlice({
     },
 
     addHabit(state, action: PayloadAction<Habit>) {
-      state.items.unshift(action.payload);
+      state.items = [action.payload, ...state.items];
     },
 
     removeHabit(state, action: PayloadAction<string>) {
@@ -57,6 +57,5 @@ const habitsSlice = createSlice({
   },
 });
 
-export const { setHabits, updateHabit, addHabit, removeHabit } =
-  habitsSlice.actions;
-export default habitsSlice.reducer;
+export const { setHabits, updateHabit, addHabit, removeHabit } = slice.actions;
+export default slice.reducer;

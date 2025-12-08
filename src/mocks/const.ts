@@ -1,4 +1,4 @@
-import type { Habit } from "../types";
+import type { Habit } from "../entities/habit/model/types.ts";
 
 export const MOCK_HABITS: Habit[] = [
   {

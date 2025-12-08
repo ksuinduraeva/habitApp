@@ -1,25 +1,14 @@
 import type { JSX } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { DayPicker } from "react-day-picker";
-import { useAppSelector, useAppDispatch } from "../../hooks";
-import { updateHabit } from "../../features/habits/habitsSlice";
+import {
+  useAppSelector,
+  useAppDispatch,
+} from "../../../shared/providers/store/hooks.ts";
+import { updateHabit } from "../../../entities/habit/model/slice.ts";
 import styles from "./HabitDetails.module.css";
-import type { Habit } from "../../types";
-
-function parseDateStringToLocalDate(dateString: string): Date {
-  const [yearString, monthString, dayString] = dateString.split("-");
-  const yearNumber = Number(yearString);
-  const monthIndex = Number(monthString) - 1;
-  const dayNumber = Number(dayString);
-  return new Date(yearNumber, monthIndex, dayNumber);
-}
-
-function formatLocalDateToYYYYMMDD(dateObject: Date): string {
-  const year = dateObject.getFullYear();
-  const month = String(dateObject.getMonth() + 1).padStart(2, "0");
-  const day = String(dateObject.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
+import type { Habit } from "../../../entities/habit/model/types.ts";
+import { formatLocalDate, parseLocalDate } from "../../../shared/lib/date";
 
 export default function HabitDetails(): JSX.Element {
   const { id } = useParams<{ id?: string }>();
@@ -44,32 +33,26 @@ export default function HabitDetails(): JSX.Element {
   const selectedDateObjects: Date[] = habit.completedDates
     .map((dateString) => {
       try {
-        return parseDateStringToLocalDate(dateString);
+        return parseLocalDate(dateString);
       } catch {
         return undefined;
       }
     })
     .filter(Boolean) as Date[];
 
-  const handleSelectedDatesChange = (
-    dates: Date | Date[] | undefined,
-  ): void => {
-    let normalizedSelectedDates: Date[] = [];
+  const onChangeDates = (dates: Date | Date[] | undefined): void => {
+    let normalizedDates: Date[] = [];
 
     if (!dates) {
-      normalizedSelectedDates = [];
+      normalizedDates = [];
     } else if (Array.isArray(dates)) {
-      normalizedSelectedDates = dates;
+      normalizedDates = dates;
     } else {
-      normalizedSelectedDates = [dates];
+      normalizedDates = [dates];
     }
 
     const normalizedStrings = Array.from(
-      new Set(
-        normalizedSelectedDates.map((dateObject) =>
-          formatLocalDateToYYYYMMDD(dateObject),
-        ),
-      ),
+      new Set(normalizedDates.map((dateObject) => formatLocalDate(dateObject))),
     ).sort((a, b) => (a < b ? 1 : -1));
 
     dispatch(
@@ -82,7 +65,7 @@ export default function HabitDetails(): JSX.Element {
     );
   };
 
-  const selectionModifierStyles = {
+  const selectionStyles = {
     selected: {
       backgroundColor: habit.color,
       color: "#ffffff",
@@ -105,9 +88,9 @@ export default function HabitDetails(): JSX.Element {
         <DayPicker
           mode="multiple"
           selected={selectedDateObjects}
-          onSelect={handleSelectedDatesChange}
+          onSelect={onChangeDates}
           modifiers={{ selected: selectedDateObjects }}
-          modifiersStyles={selectionModifierStyles}
+          modifiersStyles={selectionStyles}
           numberOfMonths={1}
         />
       </section>

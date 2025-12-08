@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import HabitsListPage from "./pages/HabitsListPage/HabitsListPage";
-import HabitDetails from "./pages/HabitDetails/HabitDetails";
+import HabitsListPage from "./pages/HabitsListPage/ui/HabitsListPage.tsx";
+import HabitDetails from "./pages/HabitDetails/ui/HabitDetails.tsx";
 
 export default function App(): JSX.Element {
   return (

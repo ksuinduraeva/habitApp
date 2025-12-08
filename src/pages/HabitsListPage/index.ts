@@ -1,1 +1,1 @@
-export { default } from "./HabitsListPage";
+export { default } from "./ui/HabitsListPage.tsx";

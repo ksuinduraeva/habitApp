@@ -1,10 +1,13 @@
 import type { JSX } from "react";
 import { useState } from "react";
-import HabitCardComponent from "../../components/HabitCard/HabitCard";
-import { useAppSelector, useAppDispatch } from "../../hooks";
-import { addHabit } from "../../features/habits/habitsSlice";
+import HabitCardComponent from "../../../widgets/HabitListPage/HabitCard/ui/HabitCard.tsx";
+import {
+  useAppSelector,
+  useAppDispatch,
+} from "../../../shared/providers/store/hooks.ts";
+import { addHabit } from "../../../entities/habit/model/slice.ts";
 import styles from "./HabitsListPage.module.css";
-import type { Habit } from "../../types";
+import type { Habit } from "../../../entities/habit/model/types.ts";
 
 export default function HabitsListPage(): JSX.Element {
   const habitsList = useAppSelector(
@@ -12,7 +15,7 @@ export default function HabitsListPage(): JSX.Element {
   );
   const applicationDispatch = useAppDispatch();
 
-  const [newHabitTitleInput, setNewHabitTitleInput] = useState<string>("");
+  const [habitInput, setHabitInput] = useState<string>("");
 
   const colorPaletteList = [
     "#9fb4c3",
@@ -22,9 +25,7 @@ export default function HabitsListPage(): JSX.Element {
     "#A084DC",
   ];
 
-  function generateNextHabitIdFromExistingHabits(
-    existingHabits: Habit[],
-  ): string {
+  function getNextHabitId(existingHabits: Habit[]): string {
     const numericParts = existingHabits
       .map((habitItem) => {
         const match = habitItem.id.match(/^habit-(\d+)$/);
@@ -36,19 +37,17 @@ export default function HabitsListPage(): JSX.Element {
       return `habit-${Date.now()}`;
     }
 
-    const maximumNumber = Math.max(...numericParts);
-    return `habit-${maximumNumber + 1}`;
+    const maxNumber = Math.max(...numericParts);
+    return `habit-${maxNumber + 1}`;
   }
 
-  function handleAddHabitFormSubmit(
-    event: React.FormEvent<HTMLFormElement>,
-  ): void {
+  function handleHabitSubmit(event: React.FormEvent<HTMLFormElement>): void {
     event.preventDefault();
 
-    const trimmedTitle = newHabitTitleInput.trim();
+    const trimmedTitle = habitInput.trim();
     if (trimmedTitle === "") return;
 
-    const newId = generateNextHabitIdFromExistingHabits(habitsList);
+    const newId = getNextHabitId(habitsList);
 
     const chosenColor =
       colorPaletteList[habitsList.length % colorPaletteList.length];
@@ -61,7 +60,7 @@ export default function HabitsListPage(): JSX.Element {
     };
 
     applicationDispatch(addHabit(newHabit));
-    setNewHabitTitleInput("");
+    setHabitInput("");
   }
 
   return (
@@ -70,7 +69,7 @@ export default function HabitsListPage(): JSX.Element {
 
       <form
         className={styles.addForm}
-        onSubmit={handleAddHabitFormSubmit}
+        onSubmit={handleHabitSubmit}
         aria-label="Добавить новую привычку"
       >
         <label htmlFor="new-habit-title" className={styles.visuallyHidden}>
@@ -81,8 +80,8 @@ export default function HabitsListPage(): JSX.Element {
           id="new-habit-title"
           className={styles.inputField}
           placeholder="Введите название привычки"
-          value={newHabitTitleInput}
-          onChange={(event) => setNewHabitTitleInput(event.target.value)}
+          value={habitInput}
+          onChange={(event) => setHabitInput(event.target.value)}
           aria-label="Название новой привычки"
         />
 
