@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import { useState } from "react";
 import HabitCardComponent from "../../../widgets/HabitListPage/HabitCard/ui/HabitCard.tsx";
 import {
@@ -9,7 +8,7 @@ import { addHabit } from "../../../entities/habit/model/slice.ts";
 import styles from "./HabitsListPage.module.css";
 import type { Habit } from "../../../entities/habit/model/types.ts";
 
-export default function HabitsListPage(): JSX.Element {
+function HabitsListPage() {
   const habitsList = useAppSelector(
     (applicationState) => applicationState.habits.items,
   );
@@ -102,3 +101,4 @@ export default function HabitsListPage(): JSX.Element {
     </main>
   );
 }
+export default HabitsListPage;

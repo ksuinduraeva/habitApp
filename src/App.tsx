@@ -1,9 +1,8 @@
-import type { JSX } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import HabitsListPage from "./pages/HabitsListPage/ui/HabitsListPage.tsx";
-import HabitDetails from "./pages/HabitDetails/ui/HabitDetails.tsx";
+import HabitsListPage from "./pages/HabitsListPage";
+import HabitDetails from "./pages/HabitDetails";
 
-export default function App(): JSX.Element {
+function App() {
   return (
     <Routes>
       <Route path="/" element={<HabitsListPage />} />
@@ -12,3 +11,5 @@ export default function App(): JSX.Element {
     </Routes>
   );
 }
+
+export default App;

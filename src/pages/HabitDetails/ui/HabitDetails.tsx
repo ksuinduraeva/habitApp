@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { DayPicker } from "react-day-picker";
 import {
@@ -10,7 +9,7 @@ import styles from "./HabitDetails.module.css";
 import type { Habit } from "../../../entities/habit/model/types.ts";
 import { formatLocalDate, parseLocalDate } from "../../../shared/lib/date";
 
-export default function HabitDetails(): JSX.Element {
+function HabitDetails() {
   const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
@@ -97,3 +96,4 @@ export default function HabitDetails(): JSX.Element {
     </main>
   );
 }
+export default HabitDetails;

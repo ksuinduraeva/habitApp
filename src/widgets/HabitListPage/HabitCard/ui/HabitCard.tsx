@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import type {
   MouseEvent as ReactMouseEvent,
   KeyboardEvent as ReactKeyboardEvent,
@@ -14,7 +13,7 @@ interface HabitCardProperties {
   habit: Habit;
 }
 
-export default function HabitCard({ habit }: HabitCardProperties): JSX.Element {
+function HabitCard({ habit }: HabitCardProperties) {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
@@ -93,3 +92,4 @@ export default function HabitCard({ habit }: HabitCardProperties): JSX.Element {
     </article>
   );
 }
+export default HabitCard;
